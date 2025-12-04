@@ -30,7 +30,7 @@ const Contact = () => {
             <div className="contact-card">
               <Mail className="icon" />
               <h3>Email</h3>
-              <p>tesseractflexfuel10@gmail.com</p>
+              <p>info@tesseractflexfuel.com</p>
             </div>
           </div>
         </div>
