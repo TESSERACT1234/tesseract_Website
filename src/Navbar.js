@@ -26,6 +26,7 @@ const CustomNavbar = () => {
                             {/* Left Navs */}
                             <Nav className="mb-2 mb-lg-0">
                                 <Nav.Link as={Link} to="/about">About Us</Nav.Link>
+                                <Nav.Link as={Link} to="/products">Products</Nav.Link>
                                 <Nav.Link as={Link} to="/updates">Company Updates</Nav.Link>
                             </Nav>
 

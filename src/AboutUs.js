@@ -2,6 +2,32 @@ import React, { useEffect } from 'react';
 import './AboutUs.css';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import SEO from './SEO';
+import { Link } from 'react-router-dom';
+import { TESSORA_PRODUCTS } from './productsData';
+
+const productsStructuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'TESSORA Products',
+    url: 'https://www.tesseractflexfuel.com/about#our-products',
+    mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: TESSORA_PRODUCTS.map((product, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+                '@type': 'Product',
+                name: product.name,
+                category: product.category,
+                brand: {
+                    '@type': 'Brand',
+                    name: 'TESSORA',
+                },
+            },
+        })),
+    },
+};
 
 const AboutUs = () => {
     useEffect(() => {
@@ -10,6 +36,14 @@ const AboutUs = () => {
 
     return (
         <div className="about-wrapper">
+            <SEO
+                title="TESSORA Biofuel Products"
+                description="Discover TESSORA products from Tesseract Flex Fuel: Biodiesel B100 (fatty acid methyl ester), renewable green fuel, Lamp Oil, Coning Oil Blend and Glycerol."
+                keywords="biodiesel, biodiesel India, B100, B100 biodiesel, biofuel, biofuel India, fatty acid methyl ester, methyl ester, renewable fuel, green fuel, TESSORA products, lamp oil, coning oil blend, bio speciality coning oil, glycerol, Tesseract Flex Fuel"
+                image="https://www.tesseractflexfuel.com/tessora-products.jpeg"
+                url="https://www.tesseractflexfuel.com/about"
+                structuredData={productsStructuredData}
+            />
 
             <section className="about-hero no-image">
                 <div className="hero-content">
@@ -29,7 +63,7 @@ const AboutUs = () => {
                     <h2>Who We Are</h2>
                     <p>
                         Tesseract Flex Fuel is a next-gen biodiesel manufacturer based in Gujarat, India.
-                        Operating a <strong>state-of-the-art 180 KLPD</strong> plant, we’re revolutionizing the bioenergy landscape by fueling India’s sustainable growth.
+                        Operating a <strong>state-of-the-art 250 KLPD</strong> plant, we’re revolutionizing the bioenergy landscape by fueling India’s sustainable growth.
                     </p>
                     <p>
                         Our culture thrives on curiosity, diversity, and collaboration. Engineers, field staff, and innovators come together to power progress — one drop at a time.
@@ -54,6 +88,49 @@ const AboutUs = () => {
                             <p>Diversity and collaboration drive our ideas and our impact.</p>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section className="about-section products" id="our-products" data-aos="fade-up">
+                <div className="products-container">
+                    <div className="products-showcase">
+                        <div className="products-intro">
+                            <span className="products-eyebrow">Introducing TESSORA</span>
+                            <h2>Our Products</h2>
+                            <p>
+                                Explore the growing TESSORA range from Tesseract Flex Fuel:
+                                Biodiesel B100, a renewable green fuel and fatty acid methyl
+                                ester, alongside Lamp Oil, Bio Speciality Coning Oil Blend,
+                                and Glycerol.
+                            </p>
+                        </div>
+                        <div className="products-image-wrap">
+                            <img
+                                src="/tessora-products.jpeg"
+                                alt="TESSORA Biodiesel B100, Lamp Oil, Bio Speciality Coning Oil Blend, and Glycerol"
+                                className="products-image"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="products-grid">
+                        {TESSORA_PRODUCTS.map((product, index) => (
+                            <article className="product-card" key={product.name}>
+                                <span className="product-number">
+                                    {String(index + 1).padStart(2, '0')}
+                                </span>
+                                <h3>{product.name}</h3>
+                            </article>
+                        ))}
+                        <article className="product-card product-card-upcoming">
+                            <span className="product-number">COMING SOON</span>
+                            <h3>More products on the way</h3>
+                            <p>Stay tuned for upcoming additions to the TESSORA range.</p>
+                        </article>
+                    </div>
+                    <Link to="/products" className="about-cta products-cta">
+                        View Product Details
+                    </Link>
                 </div>
             </section>
 

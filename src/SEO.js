@@ -2,7 +2,7 @@
 import React from "react";
 import { Helmet } from "react-helmet";
 
-const SEO = ({ title, description, keywords, image, url }) => {
+const SEO = ({ title, description, keywords, image, url, structuredData }) => {
   const siteName = "Tesseract Flex Fuel";
   const defaultTitle = `${siteName} — Sustainable Biodiesel Manufacturer`;
   const fullTitle = title ? `${siteName} — ${title}` : defaultTitle;
@@ -21,6 +21,7 @@ const SEO = ({ title, description, keywords, image, url }) => {
       <meta property="og:description" content={fullDescription} />
       <meta property="og:url" content={url || "https://www.tesseractflexfuel.com/"} />
       <meta property="og:site_name" content={siteName} />
+      <meta property="og:type" content="website" />
       {image && <meta property="og:image" content={image} />}
 
       {/* Twitter Card (optional) */}
@@ -34,6 +35,13 @@ const SEO = ({ title, description, keywords, image, url }) => {
 
       {/* Canonical URL */}
       <link rel="canonical" href={url || "https://www.tesseractflexfuel.com/"} />
+
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      )}
     </Helmet>
   );
 };

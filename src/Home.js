@@ -13,9 +13,9 @@ const Home = () => {
   return (
     <>
       <SEO
-        
-        description="Tesseract Flex Fuel is India’s leader in sustainable biodiesel manufacturing. Join us in driving the green energy revolution."
-        keywords="biodiesel India, Tesseract Flex Fuel, sustainable biofuel, biodiesel news, biodiesel latest news, biodiesel, biofuel india, biofuel"
+        title="Biodiesel & Renewable Green Fuel"
+        description="Tesseract Flex Fuel manufactures sustainable B100 biodiesel and advances renewable energy and green fuel solutions from Gujarat, India."
+        keywords="biodiesel manufacturer India, biodiesel Gujarat, B100 biodiesel, biofuel India, renewable fuel, green fuel, renewable energy, industrial fuel, sustainable biofuel, Tesseract Flex Fuel"
         url="https://www.tesseractflexfuel.com/"
       />
 

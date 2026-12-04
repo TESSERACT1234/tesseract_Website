@@ -10,6 +10,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import CompanyUpdates from './CompanyUpdates';
 import Careers from './Careers';
 import AboutUS from './AboutUs';
+import Products from './Products';
 
 
 const App = () => {
@@ -20,6 +21,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutUS/>} /> Optional
+          <Route path="/products" element={<Products />} />
           <Route path="/updates" element={<CompanyUpdates />} /> 
           <Route path="/careers" element={<Careers />} /> 
           <Route path="/contact" element={<Contact />} /> 
